@@ -558,6 +558,7 @@ input[type=file]{width:100%}
 "inv.title":"Mode « Préserver » (capital par semaine)",
 "inv.hint":"Chaque enfant reçoit son capital chaque lundi et perd les points des quêtes non faites avant leur date limite. Un rappel gratuit par jour et par enfant : la première quête manquée du jour ne coûte rien. Une initiative (quête sans date limite, non récurrente) rend 2 points, sans dépasser le capital. Le solde reste dans la cagnotte de l'enfant. Seules les quêtes avec date limite, pour un enfant précis, sont concernées.",
 "inv.cap":"Capital hebdomadaire (points)",
+"ban.title":"Accès retiré","ban.text":"Un parent t'a retiré de la famille. Tu peux demander à revenir, une fois par jour.","ban.ask":"Demander à revenir","ban.asked":"Demande envoyée. Un parent va la lire.","ban.blocked":"Un parent a bloqué les demandes.","ban.retry":"Vérifier","ban.out":"Me déconnecter","expel.title":"Expulser","expel.warn":"Efface définitivement ses points, quêtes et messages de la famille. Il ne pourra revenir que si tu acceptes sa demande.","expel.ph":"Écris son prénom pour confirmer","expel.btn":"Expulser et effacer","err.expelconf":"Le prénom ne correspond pas.","toast.expelled":"{name} a été expulsé.","bans.title":"Expulsés","bans.asked":"Demande de retour ({n})","bans.blocked":"Bloqué","bans.banned":"Expulsé","bans.readmit":"Réadmettre","bans.refuse":"Refuser","bans.block":"Bloquer","bans.unblock":"Débloquer","bans.forget":"Oublier","toast.readmitted":"{name} est de retour.","toast.banupd":"Mis à jour.","toast.forgotten":"Supprimé.",
 "mode.label":"Mode de points","mode.win":"Gagner","mode.keep":"Préserver","mode.win.hint":"Chaque quête validée rapporte ses points.",
 "reason.rat":"Rattrapage : {t}","n.free":"Rappel gratuit : « {t} » n'est pas faite, aucun point retiré aujourd'hui.",
 "inv.saved":"Capital enregistré.",
@@ -1160,6 +1161,7 @@ input[type=file]{width:100%}
 "inv.title":"“Preserve” mode (weekly allowance)",
 "inv.hint":"Each child gets the allowance every Monday and loses the points of quests not done before their deadline. One free reminder per day and per child: the first missed quest of the day costs nothing. An initiative (a non-recurring quest without a deadline) gives back 2 points, never above the allowance. The balance stays in the child’s savings. Only quests with a deadline, for one specific child, are affected.",
 "inv.cap":"Weekly allowance (points)",
+"ban.title":"Access removed","ban.text":"A parent removed you from the family. You can ask to come back, once a day.","ban.ask":"Ask to come back","ban.asked":"Request sent. A parent will read it.","ban.blocked":"A parent blocked requests.","ban.retry":"Check again","ban.out":"Sign out","expel.title":"Expel","expel.warn":"Permanently erases their points, quests and messages from the family. They can only return if you accept their request.","expel.ph":"Type their name to confirm","expel.btn":"Expel and erase","err.expelconf":"The name does not match.","toast.expelled":"{name} was expelled.","bans.title":"Expelled","bans.asked":"Request to return ({n})","bans.blocked":"Blocked","bans.banned":"Expelled","bans.readmit":"Readmit","bans.refuse":"Refuse","bans.block":"Block","bans.unblock":"Unblock","bans.forget":"Forget","toast.readmitted":"{name} is back.","toast.banupd":"Updated.","toast.forgotten":"Deleted.",
 "mode.label":"Points mode","mode.win":"Earn","mode.keep":"Preserve","mode.win.hint":"Each approved quest earns its points.",
 "reason.rat":"Make-up: {t}","n.free":"Free reminder: “{t}” is not done, no points lost today.",
 "inv.saved":"Allowance saved.",
@@ -1762,6 +1764,7 @@ input[type=file]{width:100%}
 "inv.title":"Modo «Preservar» (capital semanal)",
 "inv.hint":"Cada niño recibe su capital cada lunes y pierde los puntos de las misiones no hechas antes de su fecha límite. Un aviso gratis al día por niño: la primera misión fallada del día no cuesta nada. Una iniciativa (misión sin fecha límite y no recurrente) devuelve 2 puntos, sin superar el capital. El saldo se queda en su hucha. Solo cuentan las misiones con fecha límite y para un niño concreto.",
 "inv.cap":"Capital semanal (puntos)",
+"ban.title":"Acceso retirado","ban.text":"Un padre te ha retirado de la familia. Puedes pedir volver, una vez al día.","ban.ask":"Pedir volver","ban.asked":"Solicitud enviada. Un padre la leerá.","ban.blocked":"Un padre ha bloqueado las solicitudes.","ban.retry":"Comprobar","ban.out":"Cerrar sesión","expel.title":"Expulsar","expel.warn":"Borra para siempre sus puntos, misiones y mensajes de la familia. Solo podrá volver si aceptas su solicitud.","expel.ph":"Escribe su nombre para confirmar","expel.btn":"Expulsar y borrar","err.expelconf":"El nombre no coincide.","toast.expelled":"{name} ha sido expulsado.","bans.title":"Expulsados","bans.asked":"Solicitud de regreso ({n})","bans.blocked":"Bloqueado","bans.banned":"Expulsado","bans.readmit":"Readmitir","bans.refuse":"Rechazar","bans.block":"Bloquear","bans.unblock":"Desbloquear","bans.forget":"Olvidar","toast.readmitted":"{name} ha vuelto.","toast.banupd":"Actualizado.","toast.forgotten":"Eliminado.",
 "mode.label":"Modo de puntos","mode.win":"Ganar","mode.keep":"Preservar","mode.win.hint":"Cada misión aprobada da sus puntos.",
 "reason.rat":"Recuperación: {t}","n.free":"Aviso gratis: «{t}» no está hecha, hoy no se pierden puntos.",
 "inv.saved":"Capital guardado.",
@@ -2205,7 +2208,7 @@ var empty=function(t,p,cta){return '<div class="empty"><h3>'+t+'</h3><p>'+p+'</p
 
 /* ---------- État ---------- */
 var db=null,unsubs=[],slowT=0,mountedKey='',raf=0,toastT=0;
-var S={step:'loading',fid:null,pid:null,fam:null,people:[],quests:[],wishes:[],ledger:[],notifs:[],messages:[],dms:[],reports:[],got:{},tab:'valider',tmode:'create',kf:null,slow:false,readonly:false,chan:'family',qf:'all',parentOk:false,parentBy:'',pinFail:0,pinLock:0,stick:false,bgs:{},prefPid:null};
+var S={step:'loading',fid:null,pid:null,fam:null,people:[],quests:[],wishes:[],ledger:[],notifs:[],messages:[],dms:[],reports:[],banned:[],ban:null,got:{},tab:'valider',tmode:'create',kf:null,slow:false,readonly:false,chan:'family',qf:'all',parentOk:false,parentBy:'',pinFail:0,pinLock:0,stick:false,bgs:{},prefPid:null};
 var kids=function(){return S.people.filter(function(p){return p.role==='mineur'}).sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)})};
 var tutors=function(){return S.people.filter(function(p){return p.role==='tuteur'}).sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)})};
 var P=function(id){return S.people.filter(function(p){return p.id===id})[0]};
@@ -2327,6 +2330,44 @@ function ratt(q,kid){
   var back=Math.min(2,pen-rat);if(!(back>0))return Promise.resolve();
   return col('ledger').doc('rat-'+q.id).set({kid:kid,delta:back,reason:'Rattrapage : '+q.title,at:Date.now(),type:'rattrapage',wk:w,ref:q.id,by:actorId()});
 }
+function checkBan(){
+  if(S.banChk)return;
+  var uid=S.uid,fid=S.fid;
+  if(!uid||!fid||!db){signOutAll();return}
+  S.banChk=true;
+  db.doc('families/'+fid+'/banned/'+uid).get().then(function(sn){
+    if(sn.exists){S.ban=Object.assign({},sn.data(),{id:sn.id,fid:fid});S.step='banned';render()}
+    else signOutAll();
+  },function(){signOutAll()}).then(function(){S.banChk=false});
+}
+var vBanned=function(){
+  var b=S.ban||{};
+  return '<div class="center"><h1>'+tx('ban.title')+'</h1><p class="muted">'+tx('ban.text')+'</p>'+
+    (b.blocked?'<p class="muted"><b>'+tx('ban.blocked')+'</b></p>':(b.asked?'<p class="muted"><b>'+tx('ban.asked')+'</b></p>':'<button class="btn block" type="button" data-a="banAsk">'+tx('ban.ask')+'</button>'))+
+    '<button class="btn ghost block" type="button" data-a="banRetry" style="margin-top:10px">'+tx('ban.retry')+'</button><button class="link" type="button" data-a="banOut">'+tx('ban.out')+'</button></div>';
+};
+function wipeKid(k){
+  var uid=k.id,fid=S.fid;
+  var delQ=function(q){return q.get().then(function(sn){
+    var docs=sn.docs,chunks=[];for(var i=0;i<docs.length;i+=400)chunks.push(docs.slice(i,i+400));
+    return chunks.reduce(function(p,c){return p.then(function(){var b=db.batch();c.forEach(function(d){b.delete(d.ref)});return b.commit()})},Promise.resolve());
+  })};
+  return db.doc('families/'+fid+'/banned/'+uid).set({pseudo:k.pseudo,login:k.login||normLogin(k.pseudo),age:k.age||0,at:Date.now(),asked:false,blocked:false,n:0}).then(function(){
+    return [col('ledger').where('kid','==',uid),col('quests').where('assignedTo','==',uid),col('quests').where('doneBy','==',uid),col('wishes').where('for','==',uid),col('wishes').where('by','==',uid),col('notifs').where('to','==',uid),col('messages').where('ch','==',uid),col('messages').where('from','==',uid)].reduce(function(p,q){return p.then(function(){return delQ(q)})},Promise.resolve());
+  }).then(function(){return dref('people',uid).delete()});
+}
+function bansBlock(){
+  if(!isT()||!S.banned.length)return '';
+  return sec(tx('bans.title'),S.banned.length)+S.banned.map(function(b){
+    var st=b.blocked?tx('bans.blocked'):(b.asked?tx('bans.asked',{n:b.n||1}):tx('bans.banned'));
+    var id=esc(b.id);
+    return '<div class="card"><b>'+esc(b.pseudo)+'</b> <small class="muted">· '+st+(b.at?' · '+ago(b.at):'')+'</small><div class="acts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+
+      (b.blocked?'':'<button class="btn ok" type="button" data-a="banReadmit" data-id="'+id+'">'+tx('bans.readmit')+'</button>')+
+      (b.asked&&!b.blocked?'<button class="btn ghost" type="button" data-a="banRefuse" data-id="'+id+'">'+tx('bans.refuse')+'</button>':'')+
+      '<button class="btn ghost" type="button" data-a="'+(b.blocked?'banUnblock':'banBlock')+'" data-id="'+id+'">'+(b.blocked?tx('bans.unblock'):tx('bans.block'))+'</button>'+
+      '<button class="btn bad" type="button" data-a="banForget" data-id="'+id+'">'+tx('bans.forget')+'</button></div></div>';
+  }).join('');
+}
 function reportsBlock(){
   if(!isT()||!S.reports.length)return '';
   return sec(tx('rep.title'),S.reports.length)+S.reports.map(function(r){return '<div class="card"><small class="muted">'+tx('rep.line',{by:esc(nameOf(r.by)),from:esc(nameOf(r.from))})+' · '+ago(r.at)+'</small><p style="margin:6px 0">'+esc(r.text)+'</p><button class="btn ghost" type="button" data-a="closeReport" data-id="'+esc(r.id)+'">'+tx('rep.close')+'</button></div>'}).join('');
@@ -2375,8 +2416,8 @@ function ntBadge(){
 }
 document.addEventListener('visibilitychange',ntBadge);
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
-function stopFamily(){if(window.NT){NT.ready={};NT.prev={}}unsubs.forEach(function(u){try{u()}catch(e){}});unsubs=[];clearTimeout(slowT);stopPrefs();S.prefPid=null;S.fid=null;S.fam=null;S.people=[];S.quests=[];S.wishes=[];S.ledger=[];S.notifs=[];S.messages=[];S.dms=[];S.reports=[];S.got={};S.slow=false}
-function onSubErr(e){if(e&&e.code==='revoked'){S.step='blocked';render();return}S.slow=true;schedule()}
+function stopFamily(){if(window.NT){NT.ready={};NT.prev={}}unsubs.forEach(function(u){try{u()}catch(e){}});unsubs=[];clearTimeout(slowT);stopPrefs();S.prefPid=null;S.fid=null;S.fam=null;S.people=[];S.quests=[];S.wishes=[];S.ledger=[];S.notifs=[];S.messages=[];S.dms=[];S.reports=[];S.banned=[];S.got={};S.slow=false}
+function onSubErr(e){if(e&&e.code==='revoked'){S.step='blocked';render();return}if(e&&e.code==='permission-denied'&&S.step==='resolve'){checkBan();return}S.slow=true;schedule()}
 function startFamily(fid,role){
   if(S.fid===fid&&unsubs.length)return;
   stopFamily();S.fid=fid;var tut=role==='tuteur';
@@ -2388,7 +2429,7 @@ function startFamily(fid,role){
   sub('quests',fd.collection('quests').orderBy('createdAt','desc'));
   sub('wishes',fd.collection('wishes').orderBy('createdAt','desc'));
   sub('ledger',fd.collection('ledger').orderBy('at','desc'));
-  if(tut){sub('notifs',fd.collection('notifs').orderBy('at','desc').limit(60));sub('messages',fd.collection('messages').orderBy('at','desc').limit(200));sub('reports',fd.collection('reports').orderBy('at','desc').limit(50))}
+  if(tut){sub('notifs',fd.collection('notifs').orderBy('at','desc').limit(60));sub('messages',fd.collection('messages').orderBy('at','desc').limit(200));sub('reports',fd.collection('reports').orderBy('at','desc').limit(50));sub('banned',fd.collection('banned'))}
   else{sub('notifs',fd.collection('notifs').where('to','==',S.uid),byAtDesc(60));sub('messages',fd.collection('messages').where('ch','in',['family',S.uid]),byAtDesc(200));sub('dms',fd.collection('dms').where('members','array-contains',S.uid),byAtDesc(200))}
   slowT=setTimeout(function(){if(!S.got.people){S.slow=true;schedule()}},10000);
 }
@@ -2609,6 +2650,7 @@ function vFamilleX(){
   h+=sec(tx('sec.week'));
   h+=ks.length?'<div class="card">'+ws.map(function(x){var lv=levelOf(earned(x.kid.id));return '<div class="bil"><div class="bil-h">'+av(x.kid,'s')+'<b>'+esc(x.kid.pseudo)+'</b><span class="muted">'+tx('level.label',{n:lv.i+1,name:esc(lv.name)})+'</span></div><div class="bar"><span style="width:'+Math.round(x.pts/mx*100)+'%"></span></div><small class="muted">'+tn('week.line',x.n,{pts:x.pts})+'</small></div>'}).join('')+'</div>':'<p class="muted">'+tx('week.none')+'</p>';
   h+=reportsBlock();
+  h+=bansBlock();
   h+=sec(tx('sec.settings'))+'<form class="card" data-submit="setRate"><label class="lbl" for="rate">'+tx('rate.label')+'</label><input id="rate" type="text" inputmode="decimal" value="'+(f.rate>0?dec(f.rate):'')+'" placeholder="'+dec('0.10')+'"><small class="muted">'+tx('rate.hint')+'</small><button class="btn ghost" type="submit">'+tx('btn.save')+'</button></form>';
   h+=settingsX(f);
   h+=sec(tx('sec.journal'))+histBlock(S.ledger,25,'<p class="muted">'+tx('journal.empty')+'</p>',histJournal);
@@ -2646,14 +2688,15 @@ function renderInner(){
   if(S.step==='resolve'){
     if(S.got.fam&&S.got.people){
       if(!S.fam){signOutAll()}
-      else{var p=P(S.pid);if(p){S.tab=p.role==='tuteur'?'valider':'quetes';S.step='app';setTimeout(function(){pushSync(false)},0)}else{signOutAll()}}
+      else{var p=P(S.pid);if(p){S.tab=p.role==='tuteur'?'valider':'quetes';S.step='app';setTimeout(function(){pushSync(false)},0)}else{checkBan()}}
     }
   }
-  if(S.step==='app'&&S.got.people&&!me()&&Date.now()-(S.enterAt||0)>4000){signOutAll()}
+  if(S.step==='app'&&S.got.people&&!me()&&Date.now()-(S.enterAt||0)>4000){checkBan()}
   if(S.step!=='app'&&S.prefPid){S.prefPid=null;stopPrefs()}
   if(S.step==='app'&&S.pid&&S.prefPid!==S.pid){S.prefPid=S.pid;startPrefs()}
   switch(S.step){
     case 'blocked':mount('blocked',vBlocked());break;
+    case 'banned':mount('banned',vBanned());break;
     case 'welcome':mount('welcome',vWelcome());break;
     case 'tutor':mount('tutor-'+S.tmode,vTutor());break;
     case 'kid':mount('kid',vKid());break;
@@ -3235,6 +3278,32 @@ var A={
    if(!(n>=5&&n<=500))return setErr(tx('err.invcap'));
    return run(function(){return db.doc('families/'+S.fid).update({inv:{on:true,cap:n,since:(fam().inv&&fam().inv.since)||Date.now()}})},tx('inv.saved'));
  },
+ expelKid:function(f){
+   var k=P(f.dataset.id);if(!k||!isT())return;
+   if(normLogin(val('x-conf'))!==normLogin(k.pseudo))return setErr(tx('err.expelconf'));
+   return run(function(){return wipeKid(k)},tx('toast.expelled',{name:k.pseudo})).then(function(ok){if(ok)closeSheet()});
+ },
+ banAsk:function(){
+   var b=S.ban;if(!b||b.blocked||b.asked)return;
+   return run(function(){return db.doc('families/'+b.fid+'/banned/'+b.id).update({asked:true,askedAt:Date.now(),n:(b.n||0)+1})},tx('ban.asked')).then(function(ok){if(ok){S.ban=Object.assign({},b,{asked:true,n:(b.n||0)+1});render()}});
+ },
+ banRetry:function(){S.banChk=false;checkBan()},
+ banOut:function(){signOutAll()},
+ banReadmit:function(el){
+   var b=S.banned.filter(function(x){return x.id===el.dataset.id})[0];if(!b||!isT())return;
+   if(arm(el))return;
+   return run(function(){
+     return dref('people',b.id).set({role:'mineur',pseudo:b.pseudo,login:b.login||normLogin(b.pseudo),age:b.age||0,hue:S.people.length%6,createdAt:Date.now(),seenAt:Date.now()}).then(function(){return dref('banned',b.id).delete()});
+   },tx('toast.readmitted',{name:b.pseudo}));
+ },
+ banRefuse:function(el){if(!isT())return;return run(function(){return dref('banned',el.dataset.id).update({asked:false})},tx('toast.banupd'))},
+ banBlock:function(el){if(!isT())return;if(arm(el))return;return run(function(){return dref('banned',el.dataset.id).update({blocked:true,asked:false})},tx('toast.banupd'))},
+ banUnblock:function(el){if(!isT())return;return run(function(){return dref('banned',el.dataset.id).update({blocked:false})},tx('toast.banupd'))},
+ banForget:function(el){
+   var b=S.banned.filter(function(x){return x.id===el.dataset.id})[0];if(!b||!isT())return;
+   if(arm(el))return;
+   return run(function(){return dref('private','kid_'+b.id).delete().catch(function(){}).then(function(){return db.doc('codes/'+fam().code).update({kids:kids().map(function(k){return k.pseudo}).filter(function(n){return normLogin(n)!==normLogin(b.pseudo)})})}).then(function(){return dref('banned',b.id).delete()})},tx('toast.forgotten'));
+ },
  delMsg:function(el){
    if(!isT())return;
    if(arm(el))return;
@@ -3414,7 +3483,8 @@ var A={
    '<div class="field"><label for="a-why">'+tx('adj.reason')+'</label><input id="a-why" type="text" maxlength="60" placeholder="'+tx('adj.ph')+'" autocomplete="off"></div><p class="err" role="alert"></p>'+
    '<div class="acts" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn bad" type="button" data-a="adjust" data-id="'+esc(k.id)+'" data-v="-1">'+tx('adj.remove')+'</button><button class="btn ok" type="button" data-a="adjust" data-id="'+esc(k.id)+'" data-v="1">'+tx('adj.add')+'</button></div>'+
    '<h3 class="sub">'+tx('kid.profile')+'</h3><form data-submit="editKid" data-id="'+esc(k.id)+'"><div class="field"><label for="e-pseudo">'+tx('field.pseudo')+'</label><input id="e-pseudo" type="text" maxlength="20" value="'+esc(k.pseudo)+'"></div><div class="field"><label for="e-age">'+tx('field.age')+'</label><input id="e-age" type="number" inputmode="numeric" min="3" max="17" value="'+esc(k.age||'')+'"></div><div class="field"><label for="e-phone">'+tx('kid.phone')+'</label><input id="e-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" value="'+esc(phoneShow(k.phone||''))+'"></div><button class="btn ghost block" type="submit">'+tx('btn.save')+'</button></form>'+
-   '<h3 class="sub">'+tx('kid.conn')+'</h3><p class="muted">'+tx('kid.login')+' <b>'+esc(k.login||k.pseudo)+'</b> · '+tx('kid.famcode')+' <b>'+esc(fmtCode(fam().code||''))+'</b></p><p id="k-pw-cur" class="muted"></p><button class="btn ghost block" type="button" data-a="kidPwShow" data-id="'+esc(k.id)+'">'+tx('kid.pw.show')+'</button><form data-submit="kidPw" data-id="'+esc(k.id)+'" style="margin-top:10px"><div class="field"><label for="k-pw">'+tx('field.newpass')+'</label><input id="k-pw" type="password" autocomplete="new-password"></div><button class="btn ghost block" type="submit">'+tx('sheet.changepass')+'</button></form>');
+   '<h3 class="sub">'+tx('kid.conn')+'</h3><p class="muted">'+tx('kid.login')+' <b>'+esc(k.login||k.pseudo)+'</b> · '+tx('kid.famcode')+' <b>'+esc(fmtCode(fam().code||''))+'</b></p><p id="k-pw-cur" class="muted"></p><button class="btn ghost block" type="button" data-a="kidPwShow" data-id="'+esc(k.id)+'">'+tx('kid.pw.show')+'</button><form data-submit="kidPw" data-id="'+esc(k.id)+'" style="margin-top:10px"><div class="field"><label for="k-pw">'+tx('field.newpass')+'</label><input id="k-pw" type="password" autocomplete="new-password"></div><button class="btn ghost block" type="submit">'+tx('sheet.changepass')+'</button></form>'+
+   '<h3 class="sub">'+tx('expel.title')+'</h3><p class="muted">'+tx('expel.warn')+'</p><form data-submit="expelKid" data-id="'+esc(k.id)+'"><div class="field"><input id="x-conf" type="text" maxlength="20" autocomplete="off" placeholder="'+tx('expel.ph')+'"></div><p class="err" role="alert"></p><button class="btn bad block" type="submit">'+tx('expel.btn')+'</button></form>');
  },
  adjust:function(el){
    var k=P(el.dataset.id),n=numOf('a-n'),sign=parseInt(el.dataset.v,10),why=val('a-why');
