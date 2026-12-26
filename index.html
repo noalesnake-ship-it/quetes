@@ -2604,8 +2604,14 @@ var hlKey=function(){return 'qf-hid-'+S.fid+'-'+S.pid};
 var hidGet=function(){var o={};try{JSON.parse(LS.get(hlKey())||'[]').forEach(function(i){o[i]=1})}catch(e){}return o};
 var hidSave=function(o){var a=Object.keys(o);if(a.length>1000)a=a.slice(a.length-1000);LS.set(hlKey(),JSON.stringify(a))};
 var reasonText=function(l){var r=l.reason||'';if(r==='Bonus')return tx('reason.bonus');if(r==='Retrait')return tx('reason.withdraw');if(r.indexOf('Bonus : ')===0)return tx('reason.bonusof',{t:r.slice(8)});if(r==='Capital')return tx('reason.capital');if(r.indexOf('Rattrapage : ')===0)return tx('reason.rat',{t:r.slice(13)});if(r.indexOf('Non fait : ')===0)return tx('reason.undone',{t:r.slice(11)});return r||tx('reason.points')};
-var histKid=function(l){return '<div class="grow"><b>'+esc(reasonText(l))+'</b><small>'+ago(l.at)+'</small></div><span class="delta '+(l.delta>=0?'pos':'neg')+'">'+(l.delta>=0?'+':'')+l.delta+'</span>'};
-var histJournal=function(l){return av(P(l.kid),'s')+'<div class="grow"><b>'+esc(nameOf(l.kid))+' · '+esc(reasonText(l))+'</b><small>'+ago(l.at)+(l.by&&P(l.by)?' · '+tx('by',{name:esc(nameOf(l.by))}):'')+'</small></div><span class="delta '+(l.delta>=0?'pos':'neg')+'">'+(l.delta>=0?'+':'')+l.delta+'</span>'};
+var modeChip=function(l){
+  var t=l.type;
+  if(t==='capital'||t==='penalite'||t==='rappel'||t==='rattrapage')return '<span class="chip" style="background:rgba(255,170,0,.22)">'+tx('mode.keep')+'</span> ';
+  if(t==='quete'||t==='bonus')return '<span class="chip">'+tx('mode.win')+'</span> ';
+  return '';
+};
+var histKid=function(l){return '<div class="grow"><b>'+esc(reasonText(l))+'</b><small>'+modeChip(l)+ago(l.at)+'</small></div><span class="delta '+(l.delta>=0?'pos':'neg')+'">'+(l.delta>=0?'+':'')+l.delta+'</span>'};
+var histJournal=function(l){return av(P(l.kid),'s')+'<div class="grow"><b>'+esc(nameOf(l.kid))+' · '+esc(reasonText(l))+'</b><small>'+modeChip(l)+ago(l.at)+(l.by&&P(l.by)?' · '+tx('by',{name:esc(nameOf(l.by))}):'')+'</small></div><span class="delta '+(l.delta>=0?'pos':'neg')+'">'+(l.delta>=0?'+':'')+l.delta+'</span>'};
 function histBlock(rows,limit,empty,inner){
   var hid=hidGet(),vis=rows.filter(function(l){return !hid[l.id]}),nHid=rows.length-vis.length;
   HL.rows=vis.map(function(l){return l.id});
