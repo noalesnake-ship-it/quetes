@@ -565,6 +565,7 @@ input[type=file]{width:100%}
 "inv.title":"Mode « Préserver » (capital par semaine)",
 "inv.hint":"Chaque enfant reçoit son capital chaque lundi et perd les points des quêtes non faites avant leur date limite. Un rappel gratuit par jour et par enfant : la première quête manquée du jour ne coûte rien. Une initiative (quête sans date limite, non récurrente) rend 2 points, sans dépasser le capital. Le solde reste dans la cagnotte de l'enfant. Seules les quêtes avec date limite, pour un enfant précis, sont concernées.",
 "inv.cap":"Capital hebdomadaire (points)",
+"n.capital":"Nouveau capital : {pts} points pour cette semaine.",
 "legal.copy":"© 2026 Noa Texandier. Tous droits réservés.",
 "ban.title":"Accès retiré","ban.text":"Un parent t'a retiré de la famille. Tu peux demander à revenir, une fois par jour.","ban.ask":"Demander à revenir","ban.asked":"Demande envoyée. Un parent va la lire.","ban.blocked":"Un parent a bloqué les demandes.","ban.retry":"Vérifier","ban.out":"Me déconnecter","expel.title":"Expulser","expel.warn":"Efface définitivement ses points, quêtes et messages de la famille. Il ne pourra revenir que si tu acceptes sa demande.","expel.ph":"Écris son prénom pour confirmer","expel.btn":"Expulser et effacer","err.expelconf":"Le prénom ne correspond pas.","toast.expelled":"{name} a été expulsé.","bans.title":"Expulsés","bans.asked":"Demande de retour ({n})","bans.blocked":"Bloqué","bans.banned":"Expulsé","bans.readmit":"Réadmettre","bans.refuse":"Refuser","bans.block":"Bloquer","bans.unblock":"Débloquer","bans.forget":"Oublier","toast.readmitted":"{name} est de retour.","toast.banupd":"Mis à jour.","toast.forgotten":"Supprimé.",
 "mode.label":"Mode de points","mode.win":"Gagner","mode.keep":"Préserver","mode.win.hint":"Chaque quête validée rapporte ses points.",
@@ -1169,6 +1170,7 @@ input[type=file]{width:100%}
 "inv.title":"“Preserve” mode (weekly allowance)",
 "inv.hint":"Each child gets the allowance every Monday and loses the points of quests not done before their deadline. One free reminder per day and per child: the first missed quest of the day costs nothing. An initiative (a non-recurring quest without a deadline) gives back 2 points, never above the allowance. The balance stays in the child’s savings. Only quests with a deadline, for one specific child, are affected.",
 "inv.cap":"Weekly allowance (points)",
+"n.capital":"New allowance: {pts} points for this week.",
 "legal.copy":"© 2026 Noa Texandier. All rights reserved.",
 "ban.title":"Access removed","ban.text":"A parent removed you from the family. You can ask to come back, once a day.","ban.ask":"Ask to come back","ban.asked":"Request sent. A parent will read it.","ban.blocked":"A parent blocked requests.","ban.retry":"Check again","ban.out":"Sign out","expel.title":"Expel","expel.warn":"Permanently erases their points, quests and messages from the family. They can only return if you accept their request.","expel.ph":"Type their name to confirm","expel.btn":"Expel and erase","err.expelconf":"The name does not match.","toast.expelled":"{name} was expelled.","bans.title":"Expelled","bans.asked":"Request to return ({n})","bans.blocked":"Blocked","bans.banned":"Expelled","bans.readmit":"Readmit","bans.refuse":"Refuse","bans.block":"Block","bans.unblock":"Unblock","bans.forget":"Forget","toast.readmitted":"{name} is back.","toast.banupd":"Updated.","toast.forgotten":"Deleted.",
 "mode.label":"Points mode","mode.win":"Earn","mode.keep":"Preserve","mode.win.hint":"Each approved quest earns its points.",
@@ -1773,6 +1775,7 @@ input[type=file]{width:100%}
 "inv.title":"Modo «Preservar» (capital semanal)",
 "inv.hint":"Cada niño recibe su capital cada lunes y pierde los puntos de las misiones no hechas antes de su fecha límite. Un aviso gratis al día por niño: la primera misión fallada del día no cuesta nada. Una iniciativa (misión sin fecha límite y no recurrente) devuelve 2 puntos, sin superar el capital. El saldo se queda en su hucha. Solo cuentan las misiones con fecha límite y para un niño concreto.",
 "inv.cap":"Capital semanal (puntos)",
+"n.capital":"Nuevo capital: {pts} puntos para esta semana.",
 "legal.copy":"© 2026 Noa Texandier. Todos los derechos reservados.",
 "ban.title":"Acceso retirado","ban.text":"Un padre te ha retirado de la familia. Puedes pedir volver, una vez al día.","ban.ask":"Pedir volver","ban.asked":"Solicitud enviada. Un padre la leerá.","ban.blocked":"Un padre ha bloqueado las solicitudes.","ban.retry":"Comprobar","ban.out":"Cerrar sesión","expel.title":"Expulsar","expel.warn":"Borra para siempre sus puntos, misiones y mensajes de la familia. Solo podrá volver si aceptas su solicitud.","expel.ph":"Escribe su nombre para confirmar","expel.btn":"Expulsar y borrar","err.expelconf":"El nombre no coincide.","toast.expelled":"{name} ha sido expulsado.","bans.title":"Expulsados","bans.asked":"Solicitud de regreso ({n})","bans.blocked":"Bloqueado","bans.banned":"Expulsado","bans.readmit":"Readmitir","bans.refuse":"Rechazar","bans.block":"Bloquear","bans.unblock":"Desbloquear","bans.forget":"Olvidar","toast.readmitted":"{name} ha vuelto.","toast.banupd":"Actualizado.","toast.forgotten":"Eliminado.",
 "mode.label":"Modo de puntos","mode.win":"Ganar","mode.keep":"Preservar","mode.win.hint":"Cada misión aprobada da sus puntos.",
@@ -2253,7 +2256,7 @@ function run(fn,ok){
 /* ---------- Base de données ---------- */
 var col=function(n){return db.collection('families/'+S.fid+'/'+n)};
 var dref=function(n,id){return db.doc('families/'+S.fid+'/'+n+'/'+id)};
-var notifyRaw=function(to,text,kind){return col('notifs').add({to:to,text:text,kind:kind||'info',at:Date.now()})};
+var notifyRaw=function(to,text,kind){return col('notifs').add({to:to,text:text,kind:kind||'info',at:Date.now(),mode:invOn()?'keep':'win'})};
 var notify=function(to,text,kind){return notifyRaw(to,text,kind).then(function(r){pushSend([{to:to,tag:'n-'+(r&&r.id)}],'FamilyQuest',text);return r})};
 var notifyMany=function(ids,text,kind){return Promise.all(ids.map(function(i){return notifyRaw(i,text,kind)})).then(function(rs){pushSend(ids.map(function(i,k){return {to:i,tag:'n-'+(rs[k]&&rs[k].id)}}),'FamilyQuest',text);return rs})};
 
@@ -2320,7 +2323,7 @@ function invSync(){
   var free={};
   S.ledger.forEach(function(l){have[l.id]=l;if(l.type==='rappel')free[l.kid+'|'+l.dk]=1;if(l.type==='penalite')spent[l.kid+'|'+l.wk]=(spent[l.kid+'|'+l.wk]||0)-l.delta});
   var cw=wkKey(now);
-  kids().forEach(function(k){var id='cap-'+cw+'-'+k.id;if(!have[id]){var o={kid:k.id,delta:cap,reason:'Capital',at:now,type:'capital',wk:cw,by:actorId()};have[id]=o;ops.push([id,o])}});
+  kids().forEach(function(k){var id='cap-'+cw+'-'+k.id;if(!have[id]){var o={kid:k.id,delta:cap,reason:'Capital',at:now,type:'capital',wk:cw,by:actorId()};have[id]=o;ops.push([id,o]);pend.push(o)}});
   S.quests.filter(function(q){return q.status==='open'&&q.deadline>0&&q.deadline<now&&q.deadline>=since&&q.assignedTo!=='all'&&P(q.assignedTo)}).sort(function(a,b){return a.deadline-b.deadline}).forEach(function(q){
     var id='pen-'+q.id;if(have[id])return;
     var w=wkKey(q.deadline),c=have['cap-'+w+'-'+q.assignedTo];if(!c)return;
@@ -2331,7 +2334,7 @@ function invSync(){
     var o={kid:q.assignedTo,delta:-amt,reason:'Non fait : '+q.title,at:now,type:'penalite',ref:q.id,wk:w,by:actorId()};ops.push([id,o]);pend.push(o)});
   if(!ops.length)return;
   S.invBusy=true;var b=db.batch();ops.forEach(function(x){b.set(dref('ledger',x[0]),x[1])});
-  b.commit().then(function(){return Promise.all(pend.map(function(o){return notify(o.kid,o.type==='rappel'?tx('n.free',{t:o.reason.slice(11)}):tx('n.penalty',{t:o.reason.slice(11),pts:-o.delta}),o.type==='rappel'?'info':'bad')}))}).catch(function(){}).then(function(){S.invBusy=false});
+  b.commit().then(function(){return Promise.all(pend.map(function(o){return notify(o.kid,o.type==='capital'?tx('n.capital',{pts:o.delta}):(o.type==='rappel'?tx('n.free',{t:o.reason.slice(11)}):tx('n.penalty',{t:o.reason.slice(11),pts:-o.delta})),o.type==='penalite'?'bad':'info')}))}).catch(function(){}).then(function(){S.invBusy=false});
 }
 function ratt(q,kid){
   if(!invOn()||q.deadline>0||q.repeat||!kid)return Promise.resolve();
@@ -3522,7 +3525,7 @@ var A={
  notifs:function(){
    var list=myNotifs(),m=me(),seen=(m&&m.seenAt)||0;
    var bar='<div class="nt-bar"><label class="check-row" style="margin:0"><input type="checkbox" id="nt-all"> '+tx('sel.all')+'</label><span class="muted" id="nt-count"></span><button class="btn ghost sm" id="nt-del" data-a="ntDel" disabled>'+ic('trash')+' '+tx('btn.delete')+'</button></div>';
-   openSheet('Notifications',list.length?bar+'<ul class="lst" id="nt-list">'+list.slice(0,40).map(function(n){return '<li class="'+(n.at>seen?'new':'')+'"><label class="nt-row"><input type="checkbox" class="nt-sel" data-id="'+esc(n.id)+'" aria-label="'+tx('aria.selnotif')+'"><div class="grow"><span>'+esc(n.text)+'</span><small>'+ago(n.at)+'</small></div></label></li>'}).join('')+'</ul>':'<p class="muted">'+tx('nt.empty')+'</p><p class="muted" style="margin-top:10px">'+(pushOn()?tx('nt.pushon'):tx('nt.pushoff'))+'</p>');
+   openSheet('Notifications',list.length?bar+'<ul class="lst" id="nt-list">'+list.slice(0,40).map(function(n){return '<li class="'+(n.at>seen?'new':'')+'"><label class="nt-row"><input type="checkbox" class="nt-sel" data-id="'+esc(n.id)+'" aria-label="'+tx('aria.selnotif')+'"><div class="grow"><span>'+esc(n.text)+'</span><small>'+(n.mode==='keep'?'<span class="chip" style="background:rgba(255,170,0,.22)">'+tx('mode.keep')+'</span> ':(n.mode==='win'?'<span class="chip">'+tx('mode.win')+'</span> ':''))+ago(n.at)+'</small></div></label></li>'}).join('')+'</ul>':'<p class="muted">'+tx('nt.empty')+'</p><p class="muted" style="margin-top:10px">'+(pushOn()?tx('nt.pushon'):tx('nt.pushoff'))+'</p>');
    if(unread()>0&&!S.readonly)dref('people',S.pid).update({seenAt:Date.now()}).catch(function(){});
  },
  ntDel:function(el){
